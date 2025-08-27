@@ -1,0 +1,691 @@
+/*
+============================================================
+SECTION 1: RESET BÁSICO E VARIÁVEIS CSS (DESIGN TOKENS)
+- Resetar estilos padrão do navegador para garantir consistência.
+- Definir variáveis globais para cores, tipografia e espaçamento.
+- Isso facilita a manutenção e a alteração da identidade visual do site.
+============================================================
+*/
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    /* Paleta de Cores */
+    --color-primary: #3498db;          /* Azul vibrante para ações principais */
+    --color-primary-dark: #2980b9;     /* Versão mais escura para estados de hover/ativo */
+    --color-secondary: #2ecc71;        /* Verde para sucesso/positivos */
+    --color-secondary-dark: #27ae60;
+    --color-tertiary: #e74c3c;         /* Vermelho para alertas/negativos */
+    --color-tertiary-dark: #c0392b;
+
+    --color-background: #f4f7f6;       /* Cinza claro para o fundo */
+    --color-card-background: #ffffff;  /* Branco puro para cards e elementos principais */
+    --color-text-dark: #2c3e50;        /* Texto principal escuro (quase preto) */
+    --color-text-light: #ecf0f1;       /* Texto claro para fundos escuros */
+    --color-text-muted: #7f8c8d;       /* Texto auxiliar ou menos importante */
+    --color-border: #bdc3c7;           /* Cor da borda para inputs e cards */
+
+    /* Sombras */
+    --shadow-light: 0 4px 6px rgba(0, 0, 0, 0.05);
+    --shadow-medium: 0 6px 12px rgba(0, 0, 0, 0.1);
+
+    /* Tipografia */
+    --font-family-primary: 'Roboto', sans-serif;
+    --font-size-base: 16px;
+    --font-size-lg: 20px;
+    --font-size-xl: 24px;
+
+    /* Espaçamento */
+    --spacing-xs: 4px;
+    --spacing-sm: 8px;
+    --spacing-md: 16px;
+    --spacing-lg: 24px;
+    --spacing-xl: 32px;
+
+    /* Raio de Borda (Border-radius) */
+    --border-radius-sm: 8px;
+    --border-radius-lg: 12px;
+}
+
+html {
+    /* Define o tamanho base da fonte para facilitar o uso de REMs */
+    font-size: var(--font-size-base);
+}
+
+body {
+    font-family: var(--font-family-primary);
+    background-color: var(--color-background);
+    color: var(--color-text-dark);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased; /* Suavização de fonte para melhor visualização */
+    -moz-osx-font-smoothing: grayscale;
+    margin: 0;
+    padding: 0;
+}
+
+/*
+============================================================
+SECTION 2: ESTILOS GERAIS DA APLICAÇÃO
+- Classes utilitárias e estilos globais para botões, cards e layouts.
+- `page` e `sub-page` são usadas para a transição e visibilidade de telas.
+============================================================
+*/
+
+/* Layout e Conteúdo */
+.container {
+    padding: 0 var(--spacing-md);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.page {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    padding: var(--spacing-lg) var(--spacing-md);
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform: translateX(100%);
+    transition: transform 0.3s ease-in-out;
+    background-color: var(--color-background);
+    overflow-y: auto;
+    z-index: 10;
+}
+
+.page.active {
+    transform: translateX(0);
+}
+
+.sub-page {
+    display: none;
+    padding-bottom: 100px; /* Espaço para o FAB e barra de navegação */
+}
+
+.sub-page.active {
+    display: block;
+}
+
+/* Cards (Conteineres de informação) */
+.card {
+    background-color: var(--color-card-background);
+    padding: var(--spacing-lg);
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--shadow-light);
+    margin-bottom: var(--spacing-md);
+}
+
+/* Títulos */
+h1, h2, h3 {
+    color: var(--color-text-dark);
+    margin-bottom: var(--spacing-sm);
+}
+h1 { font-size: 2.5rem; }
+h2 { font-size: 1.8rem; }
+h3 { font-size: 1.4rem; }
+
+/* Botões */
+.btn {
+    padding: var(--spacing-md) var(--spacing-lg);
+    font-size: 1rem;
+    font-weight: bold;
+    border-radius: var(--border-radius-sm);
+    border: none;
+    cursor: pointer;
+    text-align: center;
+    transition: background-color 0.2s, transform 0.1s;
+    touch-action: manipulation;
+}
+
+.btn-primary {
+    background-color: var(--color-primary);
+    color: var(--color-text-light);
+}
+.btn-primary:hover {
+    background-color: var(--color-primary-dark);
+}
+.btn-primary:active {
+    transform: scale(0.98);
+}
+
+.btn-secondary {
+    background-color: var(--color-background);
+    color: var(--color-primary);
+    border: 2px solid var(--color-primary);
+}
+.btn-secondary:hover {
+    background-color: var(--color-border);
+}
+
+.btn-icon {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-xs);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+    transition: color 0.2s;
+}
+
+.btn-icon .icon {
+    font-size: 1.5rem;
+    line-height: 1;
+}
+
+.btn-icon:hover {
+    color: var(--color-primary);
+}
+
+.btn-full-width {
+    width: 100%;
+}
+
+/* Formulários */
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.input-group label {
+    font-size: 0.9rem;
+    font-weight: bold;
+    margin-bottom: var(--spacing-xs);
+}
+
+.input-group input,
+.input-group select {
+    padding: var(--spacing-sm);
+    font-size: 1rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius-sm);
+    transition: border-color 0.2s;
+    width: 100%;
+}
+.input-group input:focus,
+.input-group select:focus {
+    outline: none;
+    border-color: var(--color-primary);
+}
+
+/* Textos e links */
+.form-link {
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+}
+
+.form-link a {
+    color: var(--color-primary);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.small-info {
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+}
+
+.empty-state {
+    text-align: center;
+    color: var(--color-text-muted);
+    font-style: italic;
+    margin-top: var(--spacing-lg);
+}
+
+/*
+============================================================
+SECTION 3: ESTILOS ESPECÍFICOS PARA TELAS
+- Estilos para as seções de Onboarding, Login, Dashboard, etc.
+============================================================
+*/
+
+/* Onboarding */
+#onboarding-screen {
+    background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+    color: var(--color-text-light);
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+    padding: var(--spacing-lg);
+}
+
+.onboarding-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.logo-emoji {
+    font-size: 4rem;
+    margin-bottom: var(--spacing-md);
+}
+
+.onboarding-actions {
+    display: flex;
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-lg);
+}
+.onboarding-actions .btn {
+    flex: 1;
+}
+
+/* Dashboard Header e Navegação */
+.app-header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    padding-bottom: var(--spacing-md);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: var(--color-background);
+}
+
+.header-main {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-md);
+}
+
+.chat-btn {
+    display: flex;
+    align-items: center;
+    background: var(--color-card-background);
+    border: 1px solid var(--color-border);
+    padding: var(--spacing-sm) var(--spacing-md);
+    border-radius: 50px;
+    cursor: pointer;
+    transition: box-shadow 0.2s;
+}
+
+.chat-btn:hover {
+    box-shadow: var(--shadow-light);
+}
+
+.chat-btn .btn-text {
+    margin-left: var(--spacing-xs);
+    font-weight: bold;
+}
+
+.main-nav {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    background-color: var(--color-card-background);
+    box-shadow: var(--shadow-light);
+    border-radius: var(--border-radius-lg);
+    padding: var(--spacing-sm);
+}
+
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-xs);
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+    transition: color 0.2s, transform 0.1s;
+}
+
+.nav-item:hover, .nav-item.active {
+    color: var(--color-primary);
+}
+.nav-item.active .icon {
+    transform: translateY(-2px);
+}
+
+.nav-item .icon svg {
+    width: 24px;
+    height: 24px;
+    fill: currentColor; /* Permite que o SVG herde a cor do pai */
+}
+
+/* Footer e FAB (Floating Action Button) */
+.app-footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: var(--spacing-md);
+    display: flex;
+    justify-content: flex-end;
+    pointer-events: none; /* Permite o clique nos elementos abaixo, exceto o botão */
+}
+
+.fab {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    font-size: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow-medium);
+    pointer-events: all;
+}
+
+/* Cards do Dashboard */
+.card-balance {
+    background-color: var(--color-primary);
+    color: var(--color-text-light);
+    text-align: center;
+}
+
+.balance-value {
+    font-size: 2.5rem;
+    font-weight: bold;
+    margin: var(--spacing-sm) 0 var(--spacing-md) 0;
+}
+
+.balance-actions {
+    display: flex;
+    justify-content: space-around;
+    margin-top: var(--spacing-md);
+}
+
+.balance-actions .btn-icon {
+    color: var(--color-text-light);
+}
+
+.card-score {
+    text-align: center;
+}
+
+.score-container {
+    margin: var(--spacing-md) 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.score-bar {
+    width: 100%;
+    height: 12px;
+    background-color: var(--color-background);
+    border-radius: 50px;
+    position: relative;
+    overflow: hidden;
+}
+
+.score-bar::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 0; /* Controlado pelo JS */
+    background: linear-gradient(to right, var(--color-tertiary), #f39c12, var(--color-secondary));
+    transition: width 0.5s ease-in-out;
+}
+
+.score-value {
+    font-size: 2rem;
+    font-weight: bold;
+    margin-top: var(--spacing-sm);
+    color: var(--color-text-dark);
+}
+
+.score-message {
+    font-style: italic;
+    color: var(--color-text-muted);
+}
+
+/* Movimentações Recentes */
+#transactions-list {
+    list-style: none;
+    padding: 0;
+}
+
+#transactions-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--spacing-sm) 0;
+    border-bottom: 1px solid var(--color-border);
+}
+#transactions-list li:last-child {
+    border-bottom: none;
+}
+
+.transaction-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.transaction-amount {
+    font-weight: bold;
+}
+
+.transaction-amount.income {
+    color: var(--color-secondary-dark);
+}
+
+.transaction-amount.expense {
+    color: var(--color-tertiary-dark);
+}
+
+/* Calendário */
+.calendar-container {
+    margin: var(--spacing-md) 0;
+    background-color: var(--color-card-background);
+    padding: var(--spacing-md);
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--shadow-light);
+}
+
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-md);
+}
+
+.calendar-header button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: var(--spacing-sm);
+}
+
+.calendar-grid-header,
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: var(--spacing-xs);
+    text-align: center;
+}
+
+.calendar-grid-header span {
+    font-weight: bold;
+    color: var(--color-primary);
+}
+
+.calendar-day {
+    padding: var(--spacing-sm);
+    border-radius: var(--border-radius-sm);
+    cursor: pointer;
+    transition: background-color 0.2s;
+    position: relative;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.calendar-day.inactive {
+    color: var(--color-text-muted);
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+.calendar-day.active {
+    background-color: var(--color-primary);
+    color: var(--color-text-light);
+    font-weight: bold;
+}
+
+.calendar-day.has-event::after {
+    content: '';
+    position: absolute;
+    bottom: 2px;
+    width: 6px;
+    height: 6px;
+    background-color: var(--color-tertiary);
+    border-radius: 50%;
+}
+
+.calendar-day:hover {
+    background-color: rgba(var(--color-primary-dark), 0.1);
+}
+
+/* Modais */
+.modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: none; /* Padrão: invisível */
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal {
+    background-color: var(--color-card-background);
+    padding: var(--spacing-lg);
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--shadow-medium);
+    max-width: 500px;
+    width: 90%;
+    position: relative;
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-md);
+}
+
+.close-modal-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: var(--spacing-sm);
+    font-size: 1.5rem;
+    color: var(--color-text-muted);
+}
+
+/* Chatbot Modal */
+#chatbot-modal {
+    display: flex;
+    flex-direction: column;
+    height: 80%;
+}
+
+.chat-messages {
+    flex-grow: 1;
+    overflow-y: auto;
+    padding-right: var(--spacing-sm);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+}
+
+.message {
+    padding: var(--spacing-sm) var(--spacing-md);
+    border-radius: var(--border-radius-sm);
+    max-width: 85%;
+    word-wrap: break-word;
+}
+
+.user-message {
+    background-color: var(--color-primary);
+    color: var(--color-text-light);
+    align-self: flex-end;
+    border-bottom-right-radius: 0;
+}
+
+.system-message {
+    background-color: var(--color-background);
+    border: 1px solid var(--color-border);
+    align-self: flex-start;
+    border-bottom-left-radius: 0;
+}
+
+.chat-form {
+    display: flex;
+    margin-top: var(--spacing-md);
+    gap: var(--spacing-sm);
+}
+
+#chat-input {
+    flex-grow: 1;
+}
+
+/* Animações */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/*
+============================================================
+SECTION 4: MEDIA QUERIES (ADAPTAÇÃO PARA TELAS MAIORES)
+- Estilos aplicados quando a largura da tela é maior que 600px.
+- Ajustes de layout para desktops.
+============================================================
+*/
+
+@media (min-width: 600px) {
+    /* Ajustes de layout */
+    .app-header {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: var(--spacing-xl);
+    }
+    .main-nav {
+        flex-grow: 1;
+        max-width: 500px;
+        margin-left: var(--spacing-lg);
+    }
+    .header-main {
+        margin-bottom: 0;
+    }
+    
+    .dashboard-content {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: var(--spacing-lg);
+    }
+
+    /* Ajuste para o FAB */
+    .app-footer {
+        padding: var(--spacing-lg);
+    }
+}

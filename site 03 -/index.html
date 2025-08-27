@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinCLT - Seu assistente financeiro</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='90' font-size='90'>💰</text></svg>" type="image/svg+xml">
+</head>
+<body>
+
+    <section id="onboarding-screen" class="page active" data-page="onboarding">
+        <div class="onboarding-content">
+            <span class="logo-emoji">💰</span>
+            <h1>Bem-vindo(a) ao FinCLT</h1>
+            <p>Seu assistente financeiro feito para o trabalhador CLT brasileiro.</p>
+            <div class="onboarding-actions">
+                <button id="btn-show-login" class="btn btn-primary">Entrar</button>
+                <button id="btn-show-register" class="btn btn-secondary">Criar Conta</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="login-screen" class="page" data-page="login">
+        <div class="header">
+            <button class="back-btn">
+                <span class="icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M15.41 7.41L14 6L8 12L14 18L15.41 16.59L10.83 12L15.41 7.41Z"/>
+                    </svg>
+                </span>
+            </button>
+            <h2>Acesse sua conta</h2>
+        </div>
+        <form id="login-form" class="auth-form">
+            <div class="input-group">
+                <label for="login-email">E-mail</label>
+                <input type="email" id="login-email" placeholder="seu-email@exemplo.com" required>
+            </div>
+            <div class="input-group">
+                <label for="login-password">Senha</label>
+                <input type="password" id="login-password" placeholder="••••••••" required>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full-width">Entrar</button>
+            <p class="form-link">Não tem uma conta? <a href="#" id="link-to-register">Cadastre-se</a></p>
+        </form>
+    </section>
+
+    <section id="register-screen" class="page" data-page="register">
+        <div class="header">
+            <button class="back-btn">
+                <span class="icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M15.41 7.41L14 6L8 12L14 18L15.41 16.59L10.83 12L15.41 7.41Z"/>
+                    </svg>
+                </span>
+            </button>
+            <h2>Crie sua conta</h2>
+        </div>
+        <form id="register-form" class="auth-form">
+            <div class="input-group">
+                <label for="register-name">Nome</label>
+                <input type="text" id="register-name" placeholder="Seu nome completo" required>
+            </div>
+            <div class="input-group">
+                <label for="register-email">E-mail</label>
+                <input type="email" id="register-email" placeholder="seu-email@exemplo.com" required>
+            </div>
+            <div class="input-group">
+                <label for="register-password">Senha</label>
+                <input type="password" id="register-password" placeholder="Mínimo 6 caracteres" minlength="6" required>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full-width">Cadastrar</button>
+            <p class="form-link">Já tem uma conta? <a href="#" id="link-to-login">Entrar</a></p>
+        </form>
+    </section>
+
+    <section id="dashboard-screen" class="page" data-page="dashboard">
+        <header class="app-header">
+            <div class="header-main">
+                <h1 id="user-greeting">Olá, Usuário</h1>
+                <button class="chat-btn">
+                    <span class="icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+                        </svg>
+                    </span>
+                    <span class="btn-text">Chatbot</span>
+                </button>
+            </div>
+            <nav class="main-nav">
+                <button class="nav-item active" data-nav-target="home">
+                    <span class="icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M10 20v-6h4v6h5v-8h3L12 3L2 12h3v8z"/>
+                        </svg>
+                    </span>
+                    Início
+                </button>
+                <button class="nav-item" data-nav-target="calendar">
+                    <span class="icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20a2 2 0 002 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11zM9 11h6v2H9v-2z"/>
+                        </svg>
+                    </span>
+                    Agenda
+                </button>
+                <button class="nav-item" data-nav-target="goals">
+                    <span class="icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M17 3H7c-1.1 0-1.99.9-1.99 2L5 21l7-3 7 3V5c0-1.1-.9-2-2-2zm0 15l-5-2.18L7 18V5h10v13z"/>
+                        </svg>
+                    </span>
+                    Metas
+                </button>
+                <button class="nav-item" data-nav-target="reports">
+                    <span class="icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M19 11h-2V7h-4V3h-2v4H9v4H5v2h4v4h2v4h2v-4h4v-2h2v-4zm-4 4h-2v-4h-4V9h4V5h2v4h4v2h-4v4z"/>
+                        </svg>
+                    </span>
+                    Relatórios
+                </button>
+            </nav>
+        </header>
+        
+        <main class="dashboard-content">
+            <div id="page-home" class="sub-page active">
+                <div class="card card-balance">
+                    <h3>Saldo Atual</h3>
+                    <p class="balance-value" id="current-balance">R$ 0,00</p>
+                    <div class="balance-actions">
+                        <button id="btn-add-entry" class="btn-icon">
+                            <span class="icon">+</span>
+                            <span class="btn-text">Entrada</span>
+                        </button>
+                        <button id="btn-add-exit" class="btn-icon">
+                            <span class="icon">-</span>
+                            <span class="btn-text">Saída</span>
+                        </button>
+                        <button id="btn-edit-balance" class="btn-icon">
+                            <span class="icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/>
+                                </svg>
+                            </span>
+                            <span class="btn-text">Ajustar</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card card-next-salary">
+                    <h3>Próximo Salário</h3>
+                    <p id="next-salary-date">Carregando...</p>
+                    <p class="small-info" id="next-salary-info"></p>
+                </div>
+
+                <div class="card card-score">
+                    <h3>Score Financeiro</h3>
+                    <div class="score-container">
+                        <div id="financial-score-bar" class="score-bar"></div>
+                        <span id="financial-score-value" class="score-value">0</span>
+                    </div>
+                    <p class="score-message" id="score-message"></p>
+                </div>
+
+                <div class="card card-charts">
+                    <h3>Análise Visual</h3>
+                    <canvas id="category-chart"></canvas>
+                    <canvas id="score-evolution-chart"></canvas>
+                    <canvas id="projection-chart"></canvas>
+                </div>
+
+                <div class="card card-quick-transactions">
+                    <h3>Movimentações Recentes</h3>
+                    <ul id="transactions-list">
+                        </ul>
+                    <p class="empty-state" id="empty-transactions-message">Nenhuma movimentação registrada.</p>
+                </div>
+            </div>
+
+            <div id="page-calendar" class="sub-page">
+                <h2>Agenda Financeira</h2>
+                <div class="calendar-container">
+                    <div class="calendar-header">
+                        <button id="prev-month-btn">
+                            <span class="icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M15.41 16.59L10.83 12L15.41 7.41L14 6L8 12L14 18L15.41 16.59Z"/>
+                                </svg>
+                            </span>
+                        </button>
+                        <h3 id="current-month-year"></h3>
+                        <button id="next-month-btn">
+                            <span class="icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M8.59 16.59L13.17 12L8.59 7.41L10 6L16 12L10 18L8.59 16.59Z"/>
+                                </svg>
+                            </span>
+                        </button>
+                    </div>
+                    <div class="calendar-grid-header">
+                        <span>Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span>
+                    </div>
+                    <div class="calendar-grid" id="calendar-grid">
+                        </div>
+                </div>
+                <div class="calendar-events">
+                    <h4>Eventos do mês:</h4>
+                    <ul id="calendar-events-list">
+                        </ul>
+                    <p class="empty-state" id="empty-calendar-message">Nenhum evento agendado para o mês.</p>
+                </div>
+            </div>
+
+            <div id="page-goals" class="sub-page">
+                <h2>Minhas Metas</h2>
+                <div id="goals-list-container">
+                    <ul id="goals-list">
+                        </ul>
+                </div>
+                <button id="btn-add-goal" class="btn btn-primary btn-full-width">Adicionar Meta</button>
+            </div>
+
+            <div id="page-reports" class="sub-page">
+                <h2>Relatórios</h2>
+                <div class="report-options">
+                    <div class="input-group">
+                        <label for="report-start-date">Data de Início</label>
+                        <input type="date" id="report-start-date" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="report-end-date">Data de Fim</label>
+                        <input type="date" id="report-end-date" required>
+                    </div>
+                    <button id="btn-generate-report" class="btn btn-secondary">Gerar Relatório</button>
+                    <button id="btn-export-csv" class="btn btn-primary">Exportar CSV</button>
+                </div>
+                <div id="report-content" class="card">
+                    <h3>Resumo do Período</h3>
+                    <p id="report-summary">Nenhum relatório gerado.</p>
+                    <table id="report-table">
+                        <thead>
+                            <tr>
+                                <th>Data</th>
+                                <th>Descrição</th>
+                                <th>Valor</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </main>
+
+        <footer class="app-footer">
+            <button id="fab-add-transaction" class="fab btn-primary">
+                <span class="icon">+</span>
+            </button>
+        </footer>
+    </section>
+
+    <div id="modal-backdrop" class="modal-backdrop">
+        <div id="transaction-modal" class="modal">
+            <div class="modal-header">
+                <h3 id="modal-transaction-title">Nova Transação</h3>
+                <button class="close-modal-btn">
+                    <span class="icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M19 6.41L17.59 5L12 10.59L6.41 5L5 6.41L10.59 12L5 17.59L6.41 19L12 13.41L17.59 19L19 17.59L13.41 12L19 6.41z"/>
+                        </svg>
+                    </span>
+                </button>
+            </div>
+            <form id="transaction-form">
+                <div class="input-group">
+                    <label for="transaction-description">Descrição</label>
+                    <input type="text" id="transaction-description" placeholder="Ex: Almoço, Uber" required>
+                </div>
+                <div class="input-group">
+                    <label for="transaction-amount">Valor (R$)</label>
+                    <input type="number" id="transaction-amount" step="0.01" placeholder="0.00" required>
+                </div>
+                <div class="input-group">
+                    <label for="transaction-type">Tipo</label>
+                    <select id="transaction-type" required>
+                        <option value="saida">Saída</option>
+                        <option value="entrada">Entrada</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label for="transaction-category">Categoria</label>
+                    <input type="text" id="transaction-category" placeholder="Ex: Alimentação, Transporte">
+                </div>
+                <button type="submit" class="btn btn-primary btn-full-width">Registrar</button>
+            </form>
+        </div>
+
+        <div id="chatbot-modal" class="modal">
+            <div class="modal-header">
+                <h3>FinCLT Chatbot</h3>
+                <button class="close-modal-btn">
+                    <span class="icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M19 6.41L17.59 5L12 10.59L6.41 5L5 6.41L10.59 12L5 17.59L6.41 19L12 13.41L17.59 19L19 17.59L13.41 12L19 6.41z"/>
+                        </svg>
+                    </span>
+                </button>
+            </div>
+            <div id="chat-messages" class="chat-messages">
+                <div class="message system-message">
+                    Olá! Eu sou seu assistente financeiro. Pergunte-me sobre seu saldo, salário ou previsões.
+                </div>
+            </div>
+            <form id="chat-form" class="chat-form">
+                <input type="text" id="chat-input" placeholder="Pergunte algo..." required>
+                <button type="submit" class="btn-icon">
+                    <span class="icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M2.01 21L23 12L2.01 3L2 10L17 12L2 14L2.01 21z"/>
+                        </svg>
+                    </span>
+                </button>
+            </form>
+        </div>
+
+        <div id="salary-modal" class="modal">
+            <div class="modal-header">
+                <h3>Configurar Salário</h3>
+                <button class="close-modal-btn">
+                    <span class="icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M19 6.41L17.59 5L12 10.59L6.41 5L5 6.41L10.59 12L5 17.59L6.41 19L12 13.41L17.59 19L19 17.59L13.41 12L19 6.41z"/>
+                        </svg>
+                    </span>
+                </button>
+            </div>
+            <form id="salary-form">
+                <div class="input-group">
+                    <label for="salary-amount">Salário Líquido (R$)</label>
+                    <input type="number" id="salary-amount" step="0.01" placeholder="Ex: 3500.00" required>
+                </div>
+                <div class="input-group">
+                    <label for="salary-day">Dia de Recebimento</label>
+                    <input type="number" id="salary-day" min="1" max="31" placeholder="Ex: 5" required>
+                </div>
+                <div class="input-group">
+                    <label for="salary-13th-value">Valor 13º (opcional)</label>
+                    <input type="number" id="salary-13th-value" step="0.01" placeholder="Se diferente do salário">
+                </div>
+                <div class="input-group">
+                    <label for="salary-vacation-value">Valor Férias (opcional)</label>
+                    <input type="number" id="salary-vacation-value" step="0.01" placeholder="Ex: 1.33 * Salário">
+                </div>
+                <button type="submit" class="btn btn-primary btn-full-width">Salvar Configurações</button>
+            </form>
+        </div>
+
+        <div id="goal-modal" class="modal">
+            <div class="modal-header">
+                <h3 id="modal-goal-title">Nova Meta</h3>
+                <button class="close-modal-btn">
+                    <span class="icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M19 6.41L17.59 5L12 10.59L6.41 5L5 6.41L10.59 12L5 17.59L6.41 19L12 13.41L17.59 19L19 17.59L13.41 12L19 6.41z"/>
+                        </svg>
+                    </span>
+                </button>
+            </div>
+            <form id="goal-form">
+                <div class="input-group">
+                    <label for="goal-name">Nome da Meta</label>
+                    <input type="text" id="goal-name" placeholder="Ex: Carro novo, Viagem para a praia" required>
+                </div>
+                <div class="input-group">
+                    <label for="goal-amount">Valor (R$)</label>
+                    <input type="number" id="goal-amount" step="0.01" placeholder="0.00" required>
+                </div>
+                <div class="input-group">
+                    <label for="goal-date">Data Final</label>
+                    <input type="date" id="goal-date" required>
+                </div>
+                <div class="input-group">
+                    <label for="goal-current-savings">Valor já economizado (R$)</label>
+                    <input type="number" id="goal-current-savings" step="0.01" value="0.00">
+                </div>
+                <button type="submit" class="btn btn-primary btn-full-width">Criar Meta</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="financeUtils.js" defer></script>
+    <script src="charts.js" defer></script>
+    <script src="app.js" defer></script>
+</body>
+</html>
